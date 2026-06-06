@@ -47,7 +47,13 @@ Plans:
   2. `https://justwatch-mcp.gsdlabs.dev/mcp` responds correctly via Cloudflare Tunnel
   3. Adding the URL in claude.ai Settings → Integrations establishes a working MCP connection
   4. A search query issued from the Claude iOS app returns streaming availability results
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+**Wave 1**
+- [ ] 02-01-PLAN.md — Containerize + deploy: Dockerfile, docker-compose service (DEPL-01/02), Cloudflare Tunnel ingress (DEPL-03), public /mcp live (MCP-02)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 02-02-PLAN.md — Connectivity: add custom connector in claude.ai (MCP-03) + verify from iOS app (MCP-04) [checkpoint]
 
 ## Progress
 
@@ -57,4 +63,4 @@ Phases execute in numeric order: 1 → 2
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Server & Tools | 0/3 | Not started | - |
-| 2. Deployment & Connectivity | 0/TBD | Not started | - |
+| 2. Deployment & Connectivity | 0/2 | Not started | - |
