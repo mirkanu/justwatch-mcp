@@ -63,7 +63,7 @@ def check_title(title: str) -> dict:
         title=title,
         country=config.REGION,
         language="en",
-        count=5,
+        count=10,  # was 5; exact-title scan needs sufficient candidates
         best_only=True,
         providers=list(config.SUBSCRIPTIONS),
     )
