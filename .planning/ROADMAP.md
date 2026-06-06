@@ -27,7 +27,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. `check_title` returns whether a specific title is available and names the service(s) it is on
   4. Each result includes title, content type (show/movie), and the streaming service(s)
   5. Subscription list and GB region are configurable via environment variable — not hardwired in code
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 01-01-PLAN.md — Foundation: venv, pinned deps, env-driven config (CONF-01/02), pytest scaffold + fixtures
+- [ ] 01-02-PLAN.md — Tools: search_content + check_title with subscription filtering (TOOL-01/02/03/04), TDD
+- [ ] 01-03-PLAN.md — Server wiring: FastMCP /mcp Streamable HTTP endpoint + smoke test (MCP-01)
 
 ### Phase 2: Deployment & Connectivity
 **Goal**: The service is live on the VPS, reachable at `justwatch-mcp.gsdlabs.dev/mcp`, and connectable from claude.ai and the iOS app
@@ -47,5 +51,5 @@ Phases execute in numeric order: 1 → 2
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Server & Tools | 0/TBD | Not started | - |
+| 1. Server & Tools | 0/3 | Not started | - |
 | 2. Deployment & Connectivity | 0/TBD | Not started | - |
