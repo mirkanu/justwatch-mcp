@@ -1,5 +1,6 @@
 import config
 from simplejustwatchapi.justwatch import search as jw_search
+from simplejustwatchapi.exceptions import JustWatchApiError, JustWatchHttpError
 
 _SUBSCRIPTION_MONETIZATION = {"FLATRATE", "ADS"}
 
@@ -31,15 +32,18 @@ def search_content(query: str, content_type: str | None = None) -> list[dict]:
     elif content_type == "show":
         object_types = ["SHOW"]
 
-    results = jw_search(
-        title=query,
-        country=config.REGION,
-        language="en",
-        count=20,
-        best_only=True,
-        providers=list(config.SUBSCRIPTIONS),
-        object_types=object_types,
-    )
+    try:
+        results = jw_search(
+            title=query,
+            country=config.REGION,
+            language="en",
+            count=20,
+            best_only=True,
+            providers=list(config.SUBSCRIPTIONS),
+            object_types=object_types,
+        )
+    except (JustWatchHttpError, JustWatchApiError) as exc:
+        return [{"error": str(exc)}]
     output = []
     for entry in results:
         services = _subscribed_services(entry)
@@ -62,14 +66,17 @@ def check_title(title: str) -> dict:
         Dict with keys: available (bool), title (str), services (list[str]).
         If unavailable or not found, available=False and services=[].
     """
-    results = jw_search(
-        title=title,
-        country=config.REGION,
-        language="en",
-        count=10,  # was 5; exact-title scan needs sufficient candidates
-        best_only=True,
-        providers=list(config.SUBSCRIPTIONS),
-    )
+    try:
+        results = jw_search(
+            title=title,
+            country=config.REGION,
+            language="en",
+            count=10,  # was 5; exact-title scan needs sufficient candidates
+            best_only=True,
+            providers=list(config.SUBSCRIPTIONS),
+        )
+    except (JustWatchHttpError, JustWatchApiError) as exc:
+        return {"available": False, "title": title, "services": [], "error": str(exc)}
     for entry in results:
         if entry.title.lower() == title.lower():
             services = _subscribed_services(entry)
