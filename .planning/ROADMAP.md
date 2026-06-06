@@ -33,7 +33,7 @@ Plans:
 - [x] 01-01-PLAN.md — Foundation: venv, pinned deps, env-driven config (CONF-01/02), pytest scaffold + fixtures
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 01-02-PLAN.md — Tools: search_content + check_title with subscription filtering (TOOL-01/02/03/04), TDD
+- [x] 01-02-PLAN.md — Tools: search_content + check_title with subscription filtering (TOOL-01/02/03/04), TDD
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 01-03-PLAN.md — Server wiring: FastMCP /mcp Streamable HTTP endpoint + smoke test (MCP-01)
