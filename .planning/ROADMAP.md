@@ -30,7 +30,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 Plans:
 **Wave 1**
-- [ ] 01-01-PLAN.md — Foundation: venv, pinned deps, env-driven config (CONF-01/02), pytest scaffold + fixtures
+- [x] 01-01-PLAN.md — Foundation: venv, pinned deps, env-driven config (CONF-01/02), pytest scaffold + fixtures
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 01-02-PLAN.md — Tools: search_content + check_title with subscription filtering (TOOL-01/02/03/04), TDD
