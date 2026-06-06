@@ -1,5 +1,9 @@
 import os
 
+from dotenv import load_dotenv
+
+load_dotenv()  # reads .env from cwd; safe no-op if file absent
+
 _DEFAULT_SUBSCRIPTIONS = "nfx,dnp,amp,atp,bbc,itv,al4"
 
 REGION = os.environ.get("JUSTWATCH_REGION", "GB")
