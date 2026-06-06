@@ -77,4 +77,5 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-06 after initialization*
+*Phase 01 complete — MCP server core built (config, tools, FastMCP wiring). 12/12 tests pass.
+Last updated: 2026-06-06 after initialization*
