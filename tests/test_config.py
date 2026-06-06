@@ -1,4 +1,15 @@
+import importlib
+
+import pytest
+
 import config
+
+
+@pytest.fixture(autouse=True)
+def reload_config_after():
+    """Reload config module after each test to prevent state pollution from importlib.reload()."""
+    yield
+    importlib.reload(config)
 
 
 def test_subscriptions_default(monkeypatch):
