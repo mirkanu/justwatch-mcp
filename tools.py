@@ -1,6 +1,8 @@
 import config
 from simplejustwatchapi.justwatch import search as jw_search
 
+_SUBSCRIPTION_MONETIZATION = {"FLATRATE", "ADS"}
+
 
 def _subscribed_services(entry) -> list[str]:
     """Filter offers to subscribed short_names, dedupe by name preserving order."""
@@ -8,6 +10,7 @@ def _subscribed_services(entry) -> list[str]:
         offer.package.name
         for offer in entry.offers
         if offer.package.short_name in config.SUBSCRIPTIONS
+        and offer.monetization_type in _SUBSCRIPTION_MONETIZATION
     ))
 
 
