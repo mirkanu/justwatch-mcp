@@ -36,7 +36,7 @@ Plans:
 - [x] 01-02-PLAN.md — Tools: search_content + check_title with subscription filtering (TOOL-01/02/03/04), TDD
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 01-03-PLAN.md — Server wiring: FastMCP /mcp Streamable HTTP endpoint + smoke test (MCP-01)
+- [x] 01-03-PLAN.md — Server wiring: FastMCP /mcp Streamable HTTP endpoint + smoke test (MCP-01)
 
 ### Phase 2: Deployment & Connectivity
 **Goal**: The service is live on the VPS, reachable at `justwatch-mcp.gsdlabs.dev/mcp`, and connectable from claude.ai and the iOS app
