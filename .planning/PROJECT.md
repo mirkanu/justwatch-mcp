@@ -12,18 +12,18 @@ Claude can recommend TV shows and movies that the user can actually watch tonigh
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] MCP server accessible via Streamable HTTP at `justwatch-mcp.gsdlabs.dev/mcp` — *Validated in Phase 01 + 02*
+- [x] Tool: search JustWatch by title/query/genre/type → returns results filtered to user's subscriptions (GB only) — *Validated in Phase 01*
+- [x] Tool: check a specific title → returns whether it's available and on which subscription — *Validated in Phase 01*
+- [x] Results include: title, content type (show/movie), which streaming service(s) it's on — *Validated in Phase 01*
+- [x] User's subscriptions hardcoded in server config: Netflix, Disney+, Amazon Prime Video, Apple TV+, BBC iPlayer, ITV, Channel 4 — *Validated in Phase 01*
+- [x] Free UK TV licence services included (BBC iPlayer, ITV, Channel 4) — *Validated in Phase 01*
+- [x] Connectable from claude.ai Settings → Integrations as a custom MCP connector — *Validated in Phase 02*
+- [x] Works from the Claude iOS app — *Validated in Phase 02*
 
 ### Active
 
-- [ ] MCP server accessible via Streamable HTTP at `justwatch-mcp.gsdlabs.dev/mcp`
-- [ ] Tool: search JustWatch by title/query/genre/type → returns results filtered to user's subscriptions (GB only)
-- [ ] Tool: check a specific title → returns whether it's available and on which subscription
-- [ ] Results include: title, content type (show/movie), which streaming service(s) it's on
-- [ ] User's subscriptions hardcoded in server config: Netflix, Disney+, Amazon Prime Video, Apple TV+, BBC iPlayer, ITV, Channel 4
-- [ ] Free UK TV licence services included (BBC iPlayer, ITV, Channel 4)
-- [ ] Connectable from claude.ai Settings → Integrations as a custom MCP connector
-- [ ] Works from the Claude iOS app
+(All requirements validated — see above)
 
 ### Out of Scope
 
@@ -54,10 +54,13 @@ Claude can recommend TV shows and movies that the user can actually watch tonigh
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Python + FastMCP over TypeScript | JustWatch library is Python-only; FastMCP natively supports Streamable HTTP | — Pending |
-| Subscriptions hardcoded in config | Personal use — no need for dynamic provider management | — Pending |
-| Claude handles ratings/synopsis | Keeps MCP server focused; Claude already knows this data | — Pending |
-| Two tools (search + check specific title) | Search for discovery, check for verification when Claude already knows a title | — Pending |
+| Python + FastMCP over TypeScript | JustWatch library is Python-only; FastMCP natively supports Streamable HTTP | Validated — Phase 01 |
+| Subscriptions hardcoded in config | Personal use — no need for dynamic provider management | Validated — Phase 01 |
+| Claude handles ratings/synopsis | Keeps MCP server focused; Claude already knows this data | Validated — Phase 01 |
+| Two tools (search + check specific title) | Search for discovery, check for verification when Claude already knows a title | Validated — Phase 01 |
+| Host port bound to 127.0.0.1:8001 (loopback only) | Prevents direct VPS access; tunnel is the only path in | Validated — Phase 02 |
+| Cloudflare API config updated alongside local config.yml | Local config.yml alone is insufficient; edge routing uses the API config | Validated — Phase 02 |
+| No authentication on MCP endpoint | Personal use; Cloudflare Access can be added at the edge if needed later | Validated — Phase 02 |
 
 ## Evolution
 
@@ -77,5 +80,5 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Phase 01 complete — MCP server core built (config, tools, FastMCP wiring). 12/12 tests pass.
-Last updated: 2026-06-06 after initialization*
+*Phase 02 complete — server deployed to Hetzner VPS, live at justwatch-mcp.gsdlabs.dev/mcp, connected to claude.ai and verified on iOS.
+Last updated: 2026-06-07*
