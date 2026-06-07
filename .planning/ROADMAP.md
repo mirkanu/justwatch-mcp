@@ -53,7 +53,7 @@ Plans:
 - [x] 02-01-PLAN.md — Containerize + deploy: Dockerfile, docker-compose service (DEPL-01/02), Cloudflare Tunnel ingress (DEPL-03), public /mcp live (MCP-02)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 02-02-PLAN.md — Connectivity: add custom connector in claude.ai (MCP-03) + verify from iOS app (MCP-04) [checkpoint]
+- [x] 02-02-PLAN.md — Connectivity: add custom connector in claude.ai (MCP-03) + verify from iOS app (MCP-04) [checkpoint]
 
 ## Progress
 
